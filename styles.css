@@ -1,0 +1,231 @@
+:root{
+    --white: hsl(0, 0%, 100%);
+    --stone-100: hsl(30, 54%, 90%);
+    --stone-150: hsl(30, 18%, 87%);
+    --stone-600: hsl(30, 10%, 34%);
+    --stone-900: hsl(24, 5%, 18%);
+    --brown-800: hsl(14, 45%, 36%);
+    --rose-800: hsl(332, 51%, 32%);
+    --rose-50: hsl(330, 100%, 98%);
+
+    --font-light:400;
+    --font-middle:600;
+    --font-heavy:700;
+
+    --selected-font-title:"Young Serif", serif;
+    --selected-font-paragraph:"Outfit", sans-serif;
+    --failsafe-font-title:"Times New Roman", Times, serif;
+    --failsafe-font-paragraph:"Trebuchet MS", Helvetica, sans-serif;
+
+    --body-background-mobile:var(--white);
+    --body-background-desktop:var(--stone-100);
+    --body-font-size-mobile:1em;
+    --body-font-size-desktop:1em;
+
+    --main-width-mobile:100%;
+    --main-width-desktop:50dvw;
+    --main-padding-desktop:2dvw;
+    --main-padding-mobile:0dvw;
+    --main-border-radius:2dvw;
+
+}
+
+body{ 
+    font-family:var(--failsafe-font-paragraph);
+    color:var(--stone-600);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:var(--body-background-mobile);
+    font-size:var(--body-font-size-mobile);
+}
+
+main{
+    background:var(--white);
+    width:var(--main-width-mobile);
+    aspect-ratio:1/2;
+    display:flex;
+    flex-direction:column;
+    padding:var(--main-padding-mobile);
+}
+
+hr {
+    display: block;
+    height: 1px;
+    border: 0;
+    border-top: 1px solid #ccc;
+    margin: 1em 0;
+    padding: 0;
+    color:var(--stone-900);
+}
+
+/* Main image */
+.pic{
+    width:100%;
+    height:auto;
+    display:flex;
+}
+
+img{
+    width:100%;
+    height:100%;
+}
+
+/* Lists */
+
+li{
+    padding-left:1em;
+    margin-bottom:0.8em;
+}
+
+ul {
+    margin-left:-1em;
+}
+
+ol {
+    line-height:1.5em;
+    margin-left:-1em;
+}
+
+ol > li::marker {
+    color: var(--brown-800);
+    font-weight:700;
+}
+
+.prep_time > ul > li::marker {
+    color: var(--rose-800);
+    font-weight:700;
+}
+
+#ingredients_list > li::marker {
+    color: var(--brown-800);
+    font-weight:700;
+}
+
+/* Table*/
+
+table {
+  border-collapse: collapse;
+}
+
+tr { 
+  border: solid;
+  border-width: 1px 0;
+}
+
+tr:first-child{
+  border-top: none;
+}
+
+tr:last-child {
+  border-bottom: none;
+}
+
+.prep_time{ 
+    background:var(--rose-50); 
+    padding:0.9dvw;
+    text-align:left;
+}
+
+.prep_time > ul > li{
+    margin-left:1em;
+}
+
+.title{ 
+    font-family:var(--failsafe-font-title);
+}
+
+th, td{
+    padding:1em 1em 1em 1em;
+}
+
+
+.nutr{ color:var(--brown-800); }
+
+
+/* Titoli */
+
+h1{ 
+    color:var(--stone-900);
+    margin-bottom:0;
+    font-weight:400;
+}
+
+h2{ 
+    color:var(--brown-800);
+    margin-bottom:0;
+    font-weight:400;
+}
+
+h3{ 
+    color:var(--rose-800);
+    margin-left:1em;
+}
+
+@media (min-width:320px) and (max-width:768px){
+
+    body{ 
+        font-family:var(--selected-font-paragraph); 
+        background:var(--body-background-mobile);
+        font-size:var(--body-font-size-mobile);
+        margin:0;
+    }
+
+    main{ 
+        width:var(--main-width-mobile);
+        padding:var(--main-padding-mobile);
+    }
+
+    .title{ 
+        font-family:var(--selected-font-title); 
+        margin-left:1em;
+        margin-right:1em;
+    }
+
+    p{
+        margin-left:2em;
+        margin-right:2em;
+    }
+    
+    #ingredients_list{
+        margin-left:0.5em;
+        margin-right:0.5em;
+    }
+
+    ol{
+        margin-left:0.5em;
+        margin-right:0.5em;
+    }    
+
+    .pic{ height:50dvw; }
+
+    img{ width:100%; height:100%; }
+
+    table{
+        margin-left:1.2em;
+        margin-right:1.2em;
+    }
+}
+
+
+@media (min-width:769px){
+   
+    body{ 
+        font-family:var(--selected-font-paragraph);
+        background:var(--body-background-desktop);
+        font-size:var(--body-font-size-mobile);
+    }
+
+    main{ 
+        width:var(--main-width-desktop);
+        padding:var(--main-padding-desktop);
+        border-radius:var(--main-border-radius);
+    }
+
+    .title{ font-family:var(--selected-font-title); }
+
+    .pic{ border-radius:2dvw; }
+
+    img{ border-radius:2dvw; }
+
+}
